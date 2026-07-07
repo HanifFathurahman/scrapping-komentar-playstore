@@ -16,7 +16,7 @@ Output = Callable[[str], None]
 SORT_OPTIONS = ("newest", "rating", "lowest", "relevance")
 FORMAT_OPTIONS = ("csv", "json", "jsonl")
 MAX_COMMENT_COUNT = 5000
-APP_NAME = "Ulasin Play"
+APP_NAME = "Scraping Komentar PlayStore"
 
 
 @dataclass(frozen=True)
@@ -49,7 +49,7 @@ def print_help(write: Output = print) -> None:
 
 def print_banner(write: Output = print) -> None:
     write("╭──────────────────────────────────────────────╮")
-    write("│                 Ulasin Play                  │")
+    write("│        Scraping Komentar PlayStore           │")
     write("│      Ambil review Play Store dengan rapi     │")
     write("╰──────────────────────────────────────────────╯")
     write("")

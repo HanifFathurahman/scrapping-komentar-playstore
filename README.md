@@ -1,8 +1,8 @@
-# Ulasin Play
+# Scraping Komentar PlayStore
 
 Tool Python untuk mengambil komentar/review aplikasi dari Google Play Store dan menyimpannya ke JSON, JSONL, atau CSV.
 
-Ulasin Play memberi panduan ringkas supaya pemakaian lebih mudah tanpa perlu mengingat command panjang.
+Scraping Komentar PlayStore memberi panduan ringkas supaya pemakaian lebih mudah tanpa perlu mengingat command panjang.
 
 ## Fitur
 
@@ -14,7 +14,7 @@ Ulasin Play memberi panduan ringkas supaya pemakaian lebih mudah tanpa perlu men
 
 ## Cara pakai
 
-Jalankan Ulasin Play:
+Jalankan Scraping Komentar PlayStore:
 
 ```bash
 bash run.sh
@@ -60,7 +60,7 @@ Output JSON default:
 playstore-comments com.whatsapp --count 50 --output reviews.json
 ```
 
-Jalankan Ulasin Play dari command installed:
+Jalankan Scraping Komentar PlayStore dari command installed:
 
 ```bash
 playstore-comments-ui

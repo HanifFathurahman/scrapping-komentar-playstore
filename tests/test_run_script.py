@@ -23,6 +23,6 @@ def test_run_script_help_points_to_prompt_ui_entrypoint():
     )
 
     assert "bash run.sh" in result.stdout
-    assert "Ulasin Play" in result.stdout
+    assert "Scraping Komentar PlayStore" in result.stdout
     assert "5000" in result.stdout
     assert "./run.sh com.whatsapp" not in result.stdout

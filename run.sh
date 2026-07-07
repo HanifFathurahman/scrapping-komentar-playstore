@@ -5,12 +5,12 @@ cd "$(dirname "$0")"
 
 usage() {
   cat <<'EOF'
-Ulasin Play
+Scraping Komentar PlayStore
 
 Cara menjalankan:
   bash run.sh
 
-Ambil review Google Play lewat panduan ringkas Ulasin Play.
+Ambil review Google Play lewat panduan ringkas Scraping Komentar PlayStore.
 Isi App ID atau link Play Store, jumlah komentar, format output, dan opsi lainnya.
 
 Jumlah komentar:
@@ -31,7 +31,7 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
 fi
 
 if [[ $# -gt 0 ]]; then
-  echo "Ulasin Play dijalankan tanpa argumen. Jalankan: bash run.sh" >&2
+  echo "Scraping Komentar PlayStore dijalankan tanpa argumen. Jalankan: bash run.sh" >&2
   echo "" >&2
   usage >&2
   exit 2
