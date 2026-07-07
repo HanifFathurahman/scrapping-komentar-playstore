@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "playstore-comment-scraper"
+version = "0.1.0"
+description = "CLI tool untuk scraping komentar/review aplikasi Google Play Store"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "google-play-scraper>=1.2.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+playstore-comments = "playstore_comment_scraper.cli:main"
+playstore-comments-ui = "playstore_comment_scraper.cli_ui:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
