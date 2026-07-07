@@ -1,44 +1,47 @@
-# Scraping Komentar PlayStore
+# ✨ Scraping Komentar PlayStore
 
-Tool Python untuk mengambil komentar/review aplikasi dari Google Play Store dan menyimpannya ke JSON, JSONL, atau CSV.
+> Tool Python ringan untuk mengambil review aplikasi Google Play Store dan menyimpannya ke JSON, JSONL, atau CSV.
 
-Scraping Komentar PlayStore memberi panduan ringkas supaya pemakaian lebih mudah tanpa perlu mengingat command panjang.
+<p align="left">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white">
+  <img alt="CLI" src="https://img.shields.io/badge/Interface-CLI-111827?style=flat-square">
+  <img alt="Output" src="https://img.shields.io/badge/Output-JSON%20%7C%20JSONL%20%7C%20CSV-16A34A?style=flat-square">
+</p>
+
+## Ringkasan
+
+Scraping Komentar PlayStore membantu mengambil review berdasarkan App ID atau link Play Store. Cocok untuk riset pengguna, analisis feedback, dan pengumpulan data review secara cepat.
 
 ## Fitur
 
-- Scraping review berdasarkan package/app id atau link Play Store, contoh `com.whatsapp` atau `https://play.google.com/store/apps/details?id=com.whatsapp`.
-- Opsi bahasa dan negara, cocok untuk komentar Indonesia: `--lang id --country id`.
-- Sortir review: terbaru, rating tertinggi, rating terendah, atau paling relevan.
-- Output ke `.json`, `.jsonl`, atau `.csv`.
-- Bisa batasi jumlah komentar dengan `--count`.
+- Input App ID atau link Play Store.
+- Default bahasa dan negara Indonesia (`id-ID`).
+- Sortir review: terbaru, rating tertinggi, rating terendah, atau relevan.
+- Filter rating 1 sampai 5.
+- Output ke `.csv`, `.json`, atau `.jsonl`.
+- Mode interaktif lewat `bash run.sh`.
 
-## Cara pakai
-
-Jalankan Scraping Komentar PlayStore:
+## Mulai Cepat
 
 ```bash
 bash run.sh
 ```
 
-Isi App ID atau link Play Store, pilih jumlah review sampai maksimal 5000 komentar, format output, lalu tekan Enter.
+Isi target aplikasi, jumlah review, format output, dan lokasi file. Script akan menyiapkan `.venv` otomatis jika belum ada.
 
-Default-nya mengambil 100 komentar terbaru bahasa Indonesia ke file CSV:
+Contoh output default:
 
 ```text
 reviews_com.whatsapp.csv
 ```
 
-Script `run.sh` otomatis membuat `.venv` dan install dependency kalau belum ada.
-
-## Instalasi manual
-
-Kalau mau install manual:
+## Instalasi Manual
 
 ```bash
 ./install.sh
 ```
 
-Atau:
+Atau jalankan langkah manual:
 
 ```bash
 python3 -m venv .venv
@@ -46,27 +49,27 @@ python3 -m venv .venv
 pip install -e '.[dev]'
 ```
 
-## Cara pakai CLI lengkap
+## Penggunaan CLI
 
-Ambil 100 komentar terbaru aplikasi WhatsApp dalam bahasa Indonesia:
-
-```bash
-playstore-comments 'https://play.google.com/store/apps/details?id=com.whatsapp' --count 100 --lang id --country id --sort newest --output whatsapp_reviews.csv --format csv
-```
-
-Output JSON default:
+Ambil 100 review terbaru WhatsApp dalam bahasa Indonesia:
 
 ```bash
-playstore-comments com.whatsapp --count 50 --output reviews.json
+playstore-comments com.whatsapp \
+  --count 100 \
+  --lang id \
+  --country id \
+  --sort newest \
+  --format csv \
+  --output whatsapp_reviews.csv
 ```
 
-Jalankan Scraping Komentar PlayStore dari command installed:
+Jalankan mode interaktif dari command installed:
 
 ```bash
 playstore-comments-ui
 ```
 
-Tanpa install editable, jalankan sebagai module:
+Tanpa install editable:
 
 ```bash
 python3 -m playstore_comment_scraper com.whatsapp --count 50 --output reviews.json
@@ -75,12 +78,13 @@ python3 -m playstore_comment_scraper com.whatsapp --count 50 --output reviews.js
 ## Opsi CLI
 
 ```text
-playstore-comments APP_ID_ATAU_LINK_PLAY_STORE [--count N] [--lang LANG] [--country COUNTRY]
-                         [--sort newest|rating|lowest|relevance]
-                         [--score 1|2|3|4|5]
-                         [--format json|jsonl|csv] [--output PATH]
+playstore-comments APP_ID_ATAU_LINK [--count N] [--lang LANG] [--country COUNTRY]
+                                  [--sort newest|rating|lowest|relevance]
+                                  [--score 1|2|3|4|5]
+                                  [--format json|jsonl|csv]
+                                  [--output PATH]
 ```
 
 ## Catatan
 
-Tool ini memakai library `google-play-scraper`. Gunakan secara wajar, patuhi Terms of Service Google Play, dan jangan mengirim request berlebihan.
+Tool ini memakai `google-play-scraper`. Gunakan secara wajar dan hindari request berlebihan ke Google Play.
