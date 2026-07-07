@@ -110,15 +110,15 @@ def test_write_reviews_jsonl(tmp_path):
 def test_write_reviews_csv(tmp_path):
     output = tmp_path / "reviews.csv"
     reviews = [
-        {"reviewId": "r1", "userName": "A", "score": 5, "content": "Bagus", "at": "2026-01-02T03:04:05"},
+        {"reviewId": "r1", "userName": "A", "score": 5, "content": "Bagus\nsekali", "at": "2026-01-02T03:04:05"},
     ]
 
     write_reviews(reviews, output, "csv")
 
-    rows = list(csv.DictReader(output.open(encoding="utf-8")))
-    assert rows[0]["reviewId"] == "r1"
-    assert rows[0]["content"] == "Bagus"
-    assert rows[0]["score"] == "5"
+    rows = list(csv.DictReader(output.open(encoding="utf-8-sig")))
+    assert rows[0]["ID Review"] == "r1"
+    assert rows[0]["Komentar"] == "Bagus sekali"
+    assert rows[0]["Rating"] == "5"
 
 
 def test_main_writes_reviews_from_injected_fetcher(tmp_path, capsys):
